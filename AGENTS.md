@@ -11,6 +11,9 @@ npm install     # instala as dependências
 npm run dev     # servidor de desenvolvimento (next dev, porta padrão 3000)
 npm run build   # build de produção
 npm run start   # serve o build de produção (rodar depois do build)
+npm run lint    # roda o ESLint (eslint-config-next/core-web-vitals)
+npm run format  # formata os arquivos com o Prettier
+npm run format:check  # verifica a formatação sem alterar arquivos
 ```
 
 ## Arquitetura

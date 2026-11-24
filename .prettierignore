@@ -1,0 +1,5 @@
+# Skill de terceiros, versionada pelo skills-lock.json
+.agents/
+.claude/
+skills-lock.json
+package-lock.json
