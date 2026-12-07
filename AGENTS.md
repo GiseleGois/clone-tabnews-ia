@@ -14,6 +14,7 @@ npm run start   # serve o build de produção (rodar depois do build)
 npm run lint    # roda o ESLint (eslint-config-next/core-web-vitals)
 npm run format  # formata os arquivos com o Prettier
 npm run format:check  # verifica a formatação sem alterar arquivos
+npm test        # faz o build, sobe o servidor, roda os testes (Vitest) e desliga o servidor
 ```
 
 ## Arquitetura
