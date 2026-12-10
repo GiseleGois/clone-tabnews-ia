@@ -23,3 +23,7 @@ test("GET /api/v1/status retorna a data atual e os dados do banco", async () => 
     opened_connections: 1,
   });
 });
+
+test("GET /api/v1/status responde (sem expect, de propósito)", async () => {
+  await fetch(`${url}/api/v1/status`);
+});
