@@ -3,6 +3,7 @@ import { once } from "node:events";
 import { createRequire } from "node:module";
 import { createServer } from "node:net";
 import { setTimeout as esperar } from "node:timers/promises";
+import { Client } from "pg";
 
 const TEMPO_LIMITE_MS = 30_000;
 const NEXT = createRequire(import.meta.url).resolve("next/dist/bin/next");
@@ -62,7 +63,38 @@ async function esperarServidor(url, processo) {
   throw new Error(`O servidor não respondeu em ${TEMPO_LIMITE_MS / 1000}s.`);
 }
 
+async function esperarBanco() {
+  const limite = Date.now() + TEMPO_LIMITE_MS;
+
+  while (Date.now() < limite) {
+    const cliente = new Client({
+      host: process.env.POSTGRES_HOST,
+      port: Number(process.env.POSTGRES_PORT),
+      user: process.env.POSTGRES_USER,
+      password: process.env.POSTGRES_PASSWORD,
+      database: process.env.POSTGRES_DB,
+    });
+
+    try {
+      await cliente.connect();
+      await cliente.query("SELECT 1;");
+      return;
+    } catch {
+      await esperar(200);
+    } finally {
+      await cliente.end().catch(() => {});
+    }
+  }
+
+  throw new Error(`O banco não respondeu em ${TEMPO_LIMITE_MS / 1000}s.`);
+}
+
 export default async function setup(projeto) {
+  // O servidor roda em modo produção, que não carrega o .env.development:
+  // as credenciais do banco local são repassadas pelo ambiente do processo.
+  process.loadEnvFile(".env.development");
+  await esperarBanco();
+
   const [codigo] = await once(executarNext("build"), "exit");
 
   if (codigo !== 0) {
