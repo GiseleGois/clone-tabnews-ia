@@ -1,6 +1,16 @@
 import { Client } from "pg";
 
+// Em ambientes como o Preview da Vercel, o banco (Neon) é informado por uma
+// única DATABASE_URL e exige SSL. Sem ela, usa as credenciais separadas do
+// banco local.
 function lerConfiguracao() {
+  if (process.env.DATABASE_URL) {
+    return {
+      connectionString: process.env.DATABASE_URL,
+      ssl: true,
+    };
+  }
+
   return {
     host: process.env.POSTGRES_HOST,
     port: Number(process.env.POSTGRES_PORT),
