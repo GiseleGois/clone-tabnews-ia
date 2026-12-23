@@ -35,3 +35,10 @@ O README, a interface e as mensagens de commit estão em português.
 
 - Toda rota precisa de um teste E2E, que acessa o servidor e o banco de verdade: sem mocks, fazendo requisições HTTP ao servidor iniciado pelo `npm test`.
 - Os testes ficam em `tests/`, espelhando o caminho da rota (ex.: `tests/api/v1/status/get.test.js` para `GET /api/v1/status`).
+
+## Fluxo de trabalho (GitHub Flow)
+
+- Toda mudança segue o GitHub Flow: nada é commitado direto na `master`.
+- Antes de criar a branch, atualize a `master` local (`git switch master && git pull`) e crie a branch a partir dela.
+- Abra um Pull Request para a `master` e faça o merge por ele.
+- Depois do merge, apague a branch local (`git branch -d <branch>`) e a remota (`git push origin --delete <branch>`), e volte para a `master` atualizada.
